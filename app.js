@@ -1,7 +1,8 @@
+
 let data=[], mode='pct';
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateFmt=d=>{const s=String(d||''); const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m)return '—'; return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});};
+const dateFmt=d=>{const s=String(d||''); const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m)return '—'; return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC');};
 const setText=(id,v)=>{const el=$(id);if(el)el.textContent=v};
 const QUARTERS=[
   {id:'Q1',start:'2026-08-15',end:'2026-11-14',avoid:'Oct 15 – Nov 14',label:'Aug 15 – Nov 14, 2026'},
@@ -72,7 +73,7 @@ async function refreshOrigin(){
     const [year,month]=overview.current_month.split('-').map(Number);
     const lastCompleteDate=new Date(Date.UTC(year,month-2,1));
     const lastComplete=`${lastCompleteDate.getUTCFullYear()}-${String(lastCompleteDate.getUTCMonth()+1).padStart(2,'0')}`;
-    const months=(overview.monthly||[]).filter(row=>row.month<=lastComplete && Number(row.available_records||0)<6).map(row=>row.month);
+    const months=(overview.monthly||[]).filter(row=>row.month<=lastComplete && Number(row.available_records||0) < ((overview.countries||[]).length * (overview.hts||[]).length)).map(row=>row.month);
     const latestAvailable=overview.latest_available?.month;
     if(latestAvailable && latestAvailable<=lastComplete) months.push(latestAvailable);
     const uniqueMonths=[...new Set(months)].sort();
